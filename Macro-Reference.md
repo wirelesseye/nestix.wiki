@@ -154,4 +154,5 @@ effect!([element] || {
 });
 ```
 
-The effect runs immediately and reruns when tracked signal reads change.
+The effect runs immediately and reruns when tracked signal reads change. It
+returns an effect handle; call `cancel()` on the handle to stop future reruns.

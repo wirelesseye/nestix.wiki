@@ -69,6 +69,18 @@ effect!([count] || {
 Each effect refreshes its dependency list every time it runs. If an effect reads
 different signals after a branch changes, only the latest reads remain tracked.
 
+Keep the returned handle when an effect should be stopped later:
+
+```rust
+let handle = effect!([count] || {
+    log::debug!("count is {}", count.get());
+});
+
+handle.cancel();
+```
+
+Dropping the handle does not cancel the effect.
+
 ## Readonly
 
 `Readonly<T>` wraps any signal and exposes only `get`.
