@@ -94,15 +94,16 @@ The callback set is drained after it runs.
 
 ## Context
 
-Context values are stored by type and shared as `Rc<T>`.
+Context values can be provided by `ContextProvider`. 
+See [[Built-in Components]] for details.
 
 ```rust
-element.provide_context::<Theme>(Rc::new(theme));
-let theme = element.context::<Theme>();
+layout! {
+    ContextProvider::<Theme>(theme) {
+        AppContent
+    }
+}
 ```
-
-`provide_context` is crate-private; applications normally use
-`ContextProvider<T>`.
 
 ## Tree Navigation Used by Renderers
 

@@ -67,7 +67,7 @@ The child factory receives each item as `Readonly<Item>`.
 use std::rc::Rc;
 
 layout! {
-    ContextProvider::<Theme>(.value = Rc::new(theme)) {
+    ContextProvider::<Theme>(theme) {
         AppContent
     }
 }
@@ -82,9 +82,6 @@ fn ThemedLabel(_props: &LabelProps, element: &Element) -> Element {
     layout! { Text(theme.unwrap().label.clone()) }
 }
 ```
-
-`ContextProvider` stores context on its own element and renders children through
-`Fragment`.
 
 ## Layout
 
