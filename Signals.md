@@ -81,6 +81,24 @@ handle.cancel();
 
 Dropping the handle does not cancel the effect.
 
+Use `scoped_effect` when an effect should automatically stop after an element
+unmounts:
+
+```rust
+scoped_effect(element, closure!([count] || {
+    log::debug!("count is {}", count.get());
+}));
+```
+
+The macro form accepts the element first, followed by the same closure syntax as
+`effect!`:
+
+```rust
+scoped_effect!(element, [count] || {
+    log::debug!("count is {}", count.get());
+});
+```
+
 ## Readonly
 
 `Readonly<T>` wraps any signal and exposes only `get`.

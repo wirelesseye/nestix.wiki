@@ -156,3 +156,16 @@ effect!([element] || {
 
 The effect runs immediately and reruns when tracked signal reads change. It
 returns an effect handle; call `cancel()` on the handle to stop future reruns.
+
+## scoped_effect!
+
+Registers an effect that is canceled automatically when an element unmounts.
+
+```rust
+scoped_effect!(element, [props.value] || {
+    log::debug!("{:?}", value.get());
+});
+```
+
+The first argument is the element scope. The remaining input uses the same
+capture-handled closure syntax as `effect!`.
