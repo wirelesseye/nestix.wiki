@@ -126,15 +126,16 @@ pub struct ForProps<I: IntoIterator, K> {
 
 ## Extensible Props
 
-`#[props(extensible(TraitName))]` generates a trait exposing the prop struct and
-its fields. Other prop structs can include an extension field with
-`#[props(extends(TraitName))]`.
+`#[props(extensible(TraitName, WrapperTraitName))]` generates a trait exposing
+the prop struct and its fields, plus a builder wrapper trait used for prop
+composition. Other prop structs can include an extension field with
+`#[props(extends(TraitName, WrapperTraitName))]`.
 
 This is useful for component libraries that want prop inheritance or shared
 prop groups.
 
 ```rust
-#[props(extensible(ViewPropsExt))]
+#[props(extensible(ViewPropsExt, ViewPropsWrapper))]
 pub struct ViewProps {
     #[props(default)]
     class: String,
@@ -142,7 +143,7 @@ pub struct ViewProps {
 
 #[props]
 pub struct ButtonProps {
-    #[props(extends(ViewPropsExt))]
+    #[props(extends(ViewPropsExt, ViewPropsWrapper))]
     view: ViewProps,
     on_click: Option<Shared<dyn Fn()>>,
 }

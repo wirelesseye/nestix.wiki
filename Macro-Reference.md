@@ -38,15 +38,18 @@ Container attributes:
 - `debug`: use the struct's `Debug` implementation for type-erased prop debug
   formatting.
 - `bounds(...)`: bounds used by generated impls.
-- `extensible(TraitName)`: generate an extension trait for prop composition.
+- `extensible(TraitName, WrapperTraitName)`: generate an extension trait and
+  builder wrapper trait for prop composition.
 
 Field attributes:
 
 - `default`: use `Default::default()`.
 - `default = expr`: use a custom default.
 - `start`: make the field positional.
-- `extends(TraitName)`: embed another prop group through its extension trait.
-- `extends(TraitName(args...))`: pass start arguments to an extended builder.
+- `extends(TraitName, WrapperTraitName)`: embed another prop group through its
+  extension trait and builder wrapper trait.
+- `extends(TraitName, WrapperTraitName(args...))`: pass start arguments to an
+  extended builder.
 
 ## layout!
 
