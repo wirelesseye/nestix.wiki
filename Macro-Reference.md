@@ -40,6 +40,8 @@ Container attributes:
 - `bounds(...)`: bounds used by generated impls.
 - `extensible(TraitName, WrapperTraitName)`: generate an extension trait and
   builder wrapper trait for prop composition.
+- `group(name => [field_a, field_b, ...])`: generate a builder method that sets
+  multiple normal fields to the same value.
 
 Field attributes:
 

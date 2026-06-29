@@ -124,6 +124,44 @@ pub struct ForProps<I: IntoIterator, K> {
 }
 ```
 
+## Grouped Builder Methods
+
+Use `#[props(group(name => [field_a, field_b]))]` to generate a builder method
+that sets several normal prop fields to the same value.
+
+```rust
+#[props(
+    group(margin => [margin_left, margin_right, margin_top, margin_bottom]),
+    group(margin_vertical => [margin_top, margin_bottom]),
+)]
+pub struct ViewProps {
+    #[props(default)]
+    margin_left: Dimension,
+    #[props(default)]
+    margin_right: Dimension,
+    #[props(default)]
+    margin_top: Dimension,
+    #[props(default)]
+    margin_bottom: Dimension,
+}
+
+layout! {
+    View(
+        .margin = Dimension::Points(8.0),
+        .width = Dimension::Points(200.0),
+    )
+}
+```
+
+Grouped fields must all have the same type. They cannot be `#[props(start)]` or
+`#[props(extends(...))]` fields. The generated method follows the same typed
+builder rules as field setters, so a grouped setter can set fields that are
+unset or defaulted.
+
+When the prop struct is `extensible`, group methods are also exposed through
+generated builder extension traits, so extended prop structs can use the same
+group syntax.
+
 ## Extensible Props
 
 `#[props(extensible(TraitName, WrapperTraitName))]` generates a trait exposing
