@@ -101,8 +101,8 @@ pub fn Button(props: &ButtonProps) -> Element {
 }
 ```
 
-Fields become `PropValue<T>` unless they use `#[props(extends(...))]`. That lets
-callers pass either plain values or signals:
+Normal fields become `PropValue<T>`. That lets callers pass either plain values
+or signals:
 
 ```rust
 layout! {

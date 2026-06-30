@@ -42,7 +42,7 @@ Props are named-field structs annotated with `#[props]`. The macro:
 - wraps normal fields in `PropValue<T>`;
 - generates a typed builder;
 - supports required fields, default fields, positional start fields, grouped
-  setters, and extension fields.
+  setters, and nested fields.
 
 Props are type-erased inside `Element`, then downcast when a component mounts.
 

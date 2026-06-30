@@ -104,7 +104,7 @@ Button(
 }
 ```
 
-This works because props accept plain values, signals, or existing
+This works because normal props accept plain values, signals, or existing
 `PropValue<T>`.
 
 ## Minimal Renderer Pattern

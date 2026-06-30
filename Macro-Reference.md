@@ -37,9 +37,9 @@ Container attributes:
 
 - `debug`: use the struct's `Debug` implementation for type-erased prop debug
   formatting.
+- `default`: generate a `Default` implementation when every field is defaulted
+  or an `Option<T>`.
 - `bounds(...)`: bounds used by generated impls.
-- `extensible(TraitName, WrapperTraitName)`: generate an extension trait and
-  builder wrapper trait for prop composition.
 - `group(name => [field_a, field_b, ...])`: generate a builder method that sets
   multiple normal fields to the same value.
 
@@ -48,10 +48,10 @@ Field attributes:
 - `default`: use `Default::default()`.
 - `default = expr`: use a custom default.
 - `start`: make the field positional.
-- `extends(TraitName, WrapperTraitName)`: embed another prop group through its
-  extension trait and builder wrapper trait.
-- `extends(TraitName, WrapperTraitName(args...))`: pass start arguments to an
-  extended builder.
+- `nested`: keep the field as its declared props type and generate a hidden
+  `field_builder` helper for recursive `build_props!` syntax.
+- `nested(args...)`: pass typed start arguments to the hidden nested
+  `field_builder` helper.
 
 ## layout!
 

@@ -76,6 +76,19 @@ pub struct BadgeProps {
 }
 ```
 
+Use container-level `#[props(default)]` to generate a `Default` implementation
+for the props type. Every field must either have a default field attribute or be
+an `Option<T>`.
+
+```rust
+#[props(default)]
+pub struct PanelProps {
+    #[props(default)]
+    title: String,
+    subtitle: Option<String>,
+}
+```
+
 ## Start Fields
 
 Use `#[props(start)]` for positional arguments in `layout!` and `build_props!`.
@@ -153,42 +166,48 @@ layout! {
 }
 ```
 
-Grouped fields must all have the same type. They cannot be `#[props(start)]` or
-`#[props(extends(...))]` fields. The generated method follows the same typed
-builder rules as field setters, so a grouped setter can set fields that are
-unset or defaulted.
+Grouped fields must all have the same type. They cannot be `#[props(start)]`
+fields. The generated method follows the same typed builder rules as field
+setters, so a grouped setter can set fields that are unset or defaulted.
 
-When the prop struct is `extensible`, group methods are also exposed through
-generated builder extension traits, so extended prop structs can use the same
-group syntax.
+## Nested Props
 
-## Extensible Props
-
-`#[props(extensible(TraitName, WrapperTraitName))]` generates a trait exposing
-the prop struct and its fields, plus a builder wrapper trait used for prop
-composition. Other prop structs can include an extension field with
-`#[props(extends(TraitName, WrapperTraitName))]`.
-
-This is useful for component libraries that want prop inheritance or shared
-prop groups.
+Use `#[props(nested)]` to embed another props type without wrapping that field
+in `PropValue<T>`. The macro also generates a hidden `field_builder` associated
+function for recursive builder syntax. Use `#[props(nested(args...))]` when the
+nested props type has positional start fields.
 
 ```rust
-#[props(extensible(ViewPropsExt, ViewPropsWrapper))]
+#[props]
 pub struct ViewProps {
+    #[props(start)]
+    x: i32,
+    #[props(start)]
+    y: f32,
     #[props(default)]
-    class: String,
+    margin: f32,
 }
 
 #[props]
 pub struct ButtonProps {
-    #[props(extends(ViewPropsExt, ViewPropsWrapper))]
-    view: ViewProps,
-    on_click: Option<Shared<dyn Fn()>>,
+    #[props(nested(x: i32, y: f32))]
+    view_props: ViewProps,
+
+    #[props(default)]
+    title: String,
 }
+
+let props = build_props!(ButtonProps(
+    .view_props(
+        10,
+        20.0,
+        .margin = 3.0,
+    ),
+    .title = "Click".to_string(),
+));
 ```
 
-Extension fields are not wrapped in `PropValue<T>` and cannot also be start or
-default fields.
+Nested fields cannot be `#[props(start)]` fields or grouped fields.
 
 ## build_props!
 
@@ -210,6 +229,20 @@ let props = build_props!(TextProps("Hello"));
 
 Named values are converted with `prop_value!`, so plain values, signals, and
 existing `PropValue<T>` values are accepted.
+
+For `#[props(nested)]` fields, replace `=` with parentheses to recursively
+build the nested props. Positional values inside the parentheses are passed to
+the generated nested builder helper:
+
+```rust
+let props = build_props!(ButtonProps(
+    .view_props(
+        10,
+        20.0,
+        .margin = 3.0,
+    ),
+));
+```
 
 ## prop_value!
 
