@@ -27,6 +27,21 @@ Common methods:
 
 `set` requires `T: PartialEq`. `get` requires `T: Clone`.
 
+## Batching
+
+Use `batch` to group multiple updates and rerun dependent effects once after the
+outermost batch finishes.
+
+```rust
+batch(|| {
+    count.set(1);
+    count.set(2);
+});
+```
+
+Computed values are still invalidated immediately, so reading a computed value
+inside the batch returns the current value.
+
 ## Computed
 
 Computed values are lazy, cached derivations of other signals.
