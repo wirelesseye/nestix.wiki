@@ -22,6 +22,16 @@ layout! {
 }
 ```
 
+Pass an existing props value with `$` before the parentheses:
+
+```rust
+let props = build_props!(ButtonProps(.title = "Click".to_string()));
+
+layout! {
+    Button$(props)
+}
+```
+
 Add children with braces:
 
 ```rust

@@ -60,6 +60,7 @@ Creates elements and layouts.
 ```rust
 layout! {
     Div(.class = "main".to_string()) {
+        Button$(existing_props)
         Text("Hello")
         if visible.get() {
             Panel
@@ -74,6 +75,7 @@ layout! {
 Special forms:
 
 - `$(expr)`: splice an element or iterable of elements.
+- `Component$(props)`: pass an existing props value without `build_props!`.
 - `yield Component`: create the item inside the generated computed closure.
 - `binding @ Component`: write the component handle into a state.
 - `[captures] |args| { ... }`: child factory syntax.
