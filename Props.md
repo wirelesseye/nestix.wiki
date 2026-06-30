@@ -173,9 +173,10 @@ setters, so a grouped setter can set fields that are unset or defaulted.
 ## Nested Props
 
 Use `#[props(nested)]` to embed another props type without wrapping that field
-in `PropValue<T>`. The macro also generates a hidden `field_builder` associated
-function for recursive builder syntax. Use `#[props(nested(args...))]` when the
-nested props type has positional start fields.
+in `PropValue<T>`. The macro also generates a hidden `field_builder` method on
+the generated builder for recursive builder syntax. Use
+`#[props(nested(args...))]` when the nested props type has positional start
+fields.
 
 ```rust
 #[props]

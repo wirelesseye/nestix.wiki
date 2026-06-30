@@ -49,9 +49,10 @@ Field attributes:
 - `default = expr`: use a custom default.
 - `start`: make the field positional.
 - `nested`: keep the field as its declared props type and generate a hidden
-  `field_builder` helper for recursive `build_props!` syntax.
+  `field_builder` method on the generated builder for recursive `build_props!`
+  syntax.
 - `nested(args...)`: pass typed start arguments to the hidden nested
-  `field_builder` helper.
+  `field_builder` method.
 
 ## layout!
 
