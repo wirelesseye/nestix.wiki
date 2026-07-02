@@ -39,7 +39,7 @@ function, and mounts the returned output under the current element.
 Props are named-field structs annotated with `#[props]`. The macro:
 
 - implements the `Props` trait;
-- wraps normal fields in `PropValue<T>`;
+- wraps normal fields in `PropValue<T>`, unless marked `#[props(raw)]`;
 - generates a typed builder;
 - supports required fields, default fields, positional start fields, grouped
   setters, and nested fields.

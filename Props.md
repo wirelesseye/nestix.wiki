@@ -22,6 +22,20 @@ if props.disabled.get() {
 }
 ```
 
+Use `#[props(raw)]` to keep a non-nested field as its declared type instead of
+wrapping it in `PropValue<T>`.
+
+```rust
+#[props]
+pub struct WorkerProps {
+    #[props(raw)]
+    runtime: RuntimeHandle,
+}
+
+// `runtime` is a `RuntimeHandle`, not `PropValue<RuntimeHandle>`.
+let runtime = &props.runtime;
+```
+
 ## Required Fields
 
 Fields are required unless they are `Option<T>` or marked with
@@ -208,7 +222,8 @@ let props = build_props!(ButtonProps(
 ));
 ```
 
-Nested fields cannot be `#[props(start)]` fields or grouped fields.
+Nested fields cannot be `#[props(start)]` fields or grouped fields. Raw fields
+cannot also be nested fields.
 
 ## build_props!
 

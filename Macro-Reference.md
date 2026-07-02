@@ -48,6 +48,8 @@ Field attributes:
 - `default`: use `Default::default()`.
 - `default = expr`: use a custom default.
 - `start`: make the field positional.
+- `raw`: keep the field as its declared type instead of wrapping it in
+  `PropValue<T>`.
 - `nested`: keep the field as its declared props type and generate a hidden
   `field_builder` method on the generated builder for recursive `build_props!`
   syntax.
