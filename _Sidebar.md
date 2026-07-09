@@ -10,6 +10,5 @@
 - [[Built-in Components]]
 - [[Elements and Lifecycle]]
 - [[Renderer Integration]]
-- [[Examples]]
 - [[Macro Reference]]
 - [[Troubleshooting]]
