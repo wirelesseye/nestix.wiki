@@ -83,7 +83,7 @@ fn Counter() -> Element {
 Define component props with `#[props]`.
 
 ```rust
-use nestix::{Element, Shared, component, layout, props};
+use nestix::{Element, Shared, component, computed, layout, props};
 
 #[props(debug)]
 #[derive(Debug)]
@@ -95,8 +95,12 @@ pub struct ButtonProps {
 
 #[component]
 pub fn Button(props: &ButtonProps) -> Element {
+    let text = computed!([props.disabled] || {
+        if disabled.get() { "Disabled" } else { "Enabled" }
+    });
+
     layout! {
-        Text(if props.disabled.get() { "Disabled" } else { "Enabled" })
+        Text(text)
     }
 }
 ```
@@ -109,6 +113,34 @@ layout! {
     Button(.disabled = computed!([busy] || busy.get()))
 }
 ```
+
+Be careful not to read a prop directly while building a plain child prop:
+
+```rust
+#[component]
+pub fn Button(props: &ButtonProps) -> Element {
+    layout! {
+        Text(if props.disabled.get() { "Disabled" } else { "Enabled" })
+    }
+}
+```
+
+That evaluates `props.disabled.get()` while the component is first built and
+passes the resulting plain value to `Text`, so the text will not update when the
+prop changes. Wrap derived prop values in `computed!`, as above.
+
+For layout expressions that must be rebuilt from reactive reads, use `yield`:
+
+```rust
+#[component]
+pub fn Button(props: &ButtonProps) -> Element {
+    layout! {
+        yield Text(if props.disabled.get() { "Disabled" } else { "Enabled" })
+    }
+}
+```
+
+However, it is recommended to use `computed!`, whenever is possible.
 
 ## Explore the Example
 
