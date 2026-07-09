@@ -135,6 +135,62 @@ pub struct PanelProps {
 
 Without `debug`, props use a compact fallback debug format.
 
+## Children
+
+`children` is a conventional special prop name used by `layout!`. When callers
+write braces after a component, the macro fills that component's `.children`
+prop.
+
+```rust
+#[props]
+pub struct PanelProps {
+    #[props(default)]
+    children: Layout,
+}
+
+layout! {
+    Panel {
+        Text("Title")
+        Button { Text("Close") }
+    }
+}
+```
+
+For most container components, `children: Layout` is the right type. `Layout`
+accepts zero, one, or many elements. Add `#[props(default)]` when callers should
+be allowed to omit the braces entirely.
+
+Use a narrower type when the component has a narrower contract:
+
+```rust
+#[props]
+pub struct SlotProps {
+    children: Element,
+}
+
+#[props]
+pub struct OptionalSlotProps {
+    children: Option<Element>,
+}
+```
+
+`Element` means exactly one child. `Option<Element>` means zero or one child.
+
+Some components receive a children factory instead of a stored child value. Use
+a callback type for that shape:
+
+```rust
+#[props]
+pub struct MenuProps {
+    children: Shared<dyn Fn(Readonly<MenuItemData>) -> PropValue<Layout>>,
+}
+```
+
+The callback must return `PropValue<...>` so callers can provide plain or
+reactive child output. The output can be `PropValue<Layout>`,
+`PropValue<Element>`, or `PropValue<Option<Element>>`, depending on whether the
+factory should return many children, exactly one child, or zero-or-one child.
+
 ## Generic Bounds
 
 Use `#[props(bounds(...))]` to provide bounds needed by generic props.

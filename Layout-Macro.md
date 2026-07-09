@@ -169,11 +169,22 @@ to the closure.
 
 ## Capture Lists
 
-For child layout closures, bracketed captures clone values into the closure.
+Bracketed captures clone values for child layouts. They work with child layout
+closures:
 
 ```rust
 layout! {
     Menu [selected, label: props.label] |item| {
+        MenuItem(.selected = selected.clone(), .label = label.clone())
+    }
+}
+```
+
+They also work with normal children:
+
+```rust
+layout! {
+    Menu [selected, label: props.label] {
         MenuItem(.selected = selected.clone(), .label = label.clone())
     }
 }
