@@ -154,6 +154,20 @@ Equivalent shape:
 let label = computed(closure!([count] || format!("Count: {}", count.get())));
 ```
 
+## destructure!
+
+Creates multiple computed signals from one signal or `PropValue`.
+
+```rust
+destructure!((key, value) <- props.data);
+destructure!(User { id, name } <- props.user);
+destructure!(Point(x, y) <- props.point);
+```
+
+Each identifier bound by the pattern becomes a computed signal. The source on
+the right side of `<-` is cloned once and captured by each generated signal.
+Wildcards and struct rest patterns are ignored.
+
 ## effect!
 
 Registers an effect after applying `closure!` capture handling.
