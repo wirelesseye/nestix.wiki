@@ -44,8 +44,27 @@ In practice, most components return `Element` or a `layout!` expression.
 
 ```rust
 #[component]
-fn MaybeLabel(props: &MaybeLabelProps) -> Option<Element> {
-    props.visible.get().then(|| layout! { Text("Visible") })
+fn DebugLabel() -> Option<Element> {
+    if cfg!(debug_assertions) {
+        Some(layout! { Text("Debug") })
+    } else {
+        None
+    }
+}
+```
+
+That shape is only appropriate when the decision is static for the lifetime of
+the component. If the condition reads a reactive prop or signal, use a layout
+conditional so the output can update:
+
+```rust
+#[component]
+fn MaybeLabel(props: &MaybeLabelProps) -> Element {
+    layout! {
+        if props.visible.get() {
+            Text("Visible")
+        }
+    }
 }
 ```
 
@@ -56,7 +75,7 @@ Use `#[component(generics(...))]` when a component needs generic parameters.
 ```rust
 #[component(generics(T))]
 fn Show<T: Clone + ToString + 'static>(props: &ShowProps<T>) -> Element {
-    layout! { Text(props.value.get().to_string()) }
+    layout! { Text(computed!([props.value] || value.get().to_string())) }
 }
 ```
 

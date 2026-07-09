@@ -130,7 +130,7 @@ the reactive part of a conditional or list.
 
 ```rust
 layout! {
-    yield Text(computed!([label] || label.get()))
+    yield Text(count.get().to_string())
 }
 ```
 
@@ -159,7 +159,7 @@ parser supports closure arguments after an element's optional capture list.
 ```rust
 layout! {
     SomeComponent [items] |item| {
-        Text(item.get())
+        Text(item)
     }
 }
 ```
