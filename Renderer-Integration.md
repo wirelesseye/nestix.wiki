@@ -125,8 +125,7 @@ Renderer placement usually follows this order:
 2. Else if `placement.parent` exists, append the host node to that parent.
 3. Else this node is at an unattached root and the renderer may do nothing.
 
-`pred` and `parent` are `Shared<dyn Any>`, so the renderer must downcast to the
-host types it supports.
+The renderer should downcast `pred` and `parent` to the host types it supports.
 
 ## Event Callbacks
 

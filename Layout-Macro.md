@@ -1,8 +1,8 @@
 # Layout Macro
 
-`layout!` is Nestix's component tree syntax. It expands to normal calls to
-`create_element`, generated prop builders, `computed`, and built-in list
-helpers.
+`layout!` is Nestix's component tree syntax. It is the usual way to create
+components, pass props, compose children, branch conditionally, and render
+lists.
 
 ## Element Syntax
 
@@ -76,8 +76,8 @@ layout! {
 }
 ```
 
-Conditionals are reactive when they read signals. The generated output uses a
-computed value so the branch updates when dependencies change.
+Conditionals are reactive when they read signals, so the selected branch updates
+when those signals change.
 
 Branches can contain one or many elements:
 
@@ -117,8 +117,8 @@ layout! {
 }
 ```
 
-The generated child closure receives each item as a `Readonly<Item>`, so child
-props can react when an existing keyed item changes.
+The child layout receives each item as a `Readonly<Item>`, so child props can
+react when an existing keyed item changes.
 
 List data must be a signal whose output is cloneable and iterable. Keys must be
 stable, `Eq`, and `Hash`.
@@ -126,7 +126,7 @@ stable, `Eq`, and `Hash`.
 ## Yielded Items
 
 Prefix an element or splice with `yield` when that item must be created inside
-the generated computed closure.
+the reactive part of a conditional or list.
 
 ```rust
 layout! {
@@ -134,8 +134,8 @@ layout! {
 }
 ```
 
-This is an advanced escape hatch for cases where pre-creating an element outside
-the computed output would capture stale values or produce the wrong identity.
+This is an advanced escape hatch for cases where an element needs to be created
+from the latest reactive values.
 
 ## Binding Host Handles
 
@@ -149,8 +149,7 @@ layout! {
 }
 ```
 
-The generated code creates an effect that writes `element.handle()` into the
-state. This is useful when renderer components expose host handles.
+This is useful when renderer components expose host handles.
 
 ## Child Closures
 
@@ -165,8 +164,8 @@ layout! {
 }
 ```
 
-The generated `.children` value is a `callback!` returning a `PropValue` of the
-nested layout.
+Use this when a component needs to build child content from values it provides
+to the closure.
 
 ## Capture Lists
 
@@ -192,7 +191,6 @@ Depending on its contents, `layout!` may return:
 - `()`;
 - a single `Element`;
 - `Vec<Element>`;
-- a computed signal that produces an element or vector of elements.
+- a reactive layout produced by a conditional or list.
 
-Components usually return the macro expression directly and let the
-`ComponentOutput` machinery mount it.
+Components usually return the macro expression directly.

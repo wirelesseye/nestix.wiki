@@ -10,8 +10,7 @@ contains renderer components that:
 - register `element.on_place(...)`;
 - attach children through a `Fragment` or equivalent child layout.
 
-Mounting a pure Nestix tree without host components will build a runtime tree
-but will not display anything.
+Mounting a pure Nestix tree without host components will not display anything.
 
 ## A Child Is Not Inserted in the Right Place
 

@@ -1,22 +1,16 @@
 # Core Concepts
 
-Nestix separates UI structure from platform rendering. The core runtime manages
-elements, props, reactive values, layout composition, and lifecycle callbacks.
-Renderer components translate those runtime events into host operations.
+Nestix separates UI structure from platform rendering. It provides elements,
+props, reactive values, layout composition, and lifecycle callbacks. Renderer
+components translate those callbacks into host operations.
 
 ## Element
 
-An `Element` is a node in the Nestix component tree. It stores:
+An `Element` represents a component instance in a Nestix tree. Application code
+usually creates elements with `layout!`, while renderer code may also use
+`Element` lifecycle hooks and host handles.
 
-- the component identity;
-- type-erased props;
-- parent and child relationships;
-- typed context values;
-- lifecycle callbacks;
-- an optional host handle supplied by a renderer.
-
-Elements are reference-counted handles. Cloning an `Element` clones the handle to
-the same node, not the node itself.
+Cloning an `Element` gives you another handle to the same component instance.
 
 ## Component
 
@@ -30,28 +24,24 @@ fn Label() -> Element {
 }
 ```
 
-When an element mounts, Nestix calls the component's `on_mount` implementation.
-The macro-generated implementation downcasts the element props, calls the user
-function, and mounts the returned output under the current element.
+When a component is mounted, Nestix calls the component function and mounts the
+returned output under the current element.
 
 ## Props
 
-Props are named-field structs annotated with `#[props]`. The macro:
+Props are named-field structs annotated with `#[props]`. The macro lets you:
 
-- implements the `Props` trait;
-- wraps normal fields in `PropValue<T>`, unless marked `#[props(raw)]`;
-- generates a typed builder;
-- supports required fields, default fields, positional start fields, grouped
+- use plain Rust field types in your prop definitions;
+- read normal fields as `PropValue<T>` inside components;
+- define required fields, default fields, positional start fields, grouped
   setters, and nested fields.
-
-Props are type-erased inside `Element`, then downcast when a component mounts.
 
 ## PropValue
 
 `PropValue<T>` is either:
 
-- a plain value, stored in an `Rc<T>`;
-- a signal-backed value, read by calling the signal.
+- a plain value;
+- a signal-backed value.
 
 Component code reads props with `.get()`:
 
@@ -67,8 +57,8 @@ participate in reactive updates.
 Signals are readable reactive values. `State<T>`, `Computed<T>`, and
 `Readonly<T>` implement `Signal`.
 
-Reading a signal inside a tracked context records a dependency. Updating state
-notifies dependent effects and computed values.
+Reading a signal inside an effect or computed value makes that value update
+when the signal changes.
 
 ## Layout
 

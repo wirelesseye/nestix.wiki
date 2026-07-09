@@ -3,7 +3,7 @@
 Nestix is a Rust workspace with three core crates:
 
 - `nestix`: the crate most applications and component libraries import.
-- `nestix-signal`: the reactive runtime.
+- `nestix-signal`: the reactive APIs.
 - `nestix-macros`: procedural macros used through `nestix`.
 
 The main crate re-exports the macros and signal primitives, so most code can use

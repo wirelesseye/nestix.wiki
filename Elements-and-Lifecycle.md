@@ -1,7 +1,7 @@
 # Elements and Lifecycle
 
-`Element` is the runtime node type. It is used by both application components
-and renderer components.
+`Element` represents a component instance. It is used by both application
+components and renderer components.
 
 ## Creating and Mounting
 
@@ -25,8 +25,8 @@ mount_root(&layout! { App });
 
 ## Unmounting
 
-`element.unmount()` recursively unmounts children, runs unmount callbacks,
-removes the element from its parent, and clears remaining mount/place callbacks.
+`element.unmount()` removes an element tree and runs registered unmount
+callbacks.
 
 ```rust
 element.on_unmount(|| {
@@ -44,7 +44,7 @@ A renderer component can attach a host object to an element:
 element.provide_handle(html_element);
 ```
 
-The handle is stored as `Shared<dyn Any>`. Callers can inspect or downcast it:
+Callers can inspect or downcast host handles:
 
 ```rust
 if let Some(handle) = element.handle() {
@@ -54,8 +54,9 @@ if let Some(handle) = element.handle() {
 }
 ```
 
-Handles let descendants find their nearest host parent or predecessor even when
-some Nestix components, such as `Fragment`, do not create host objects.
+Handles let renderer components work with their nearest host parent or
+predecessor even when some Nestix components, such as `Fragment`, do not create
+host objects.
 
 ## Placement
 
@@ -77,8 +78,7 @@ element.on_place(closure!([node] |placement| {
 - `parent`: the nearest ancestor host handle, if any;
 - `index`: this element's index in the nearest list, if any.
 
-Nestix notifies placement after mount and when reconciliation changes list or
-fragment order.
+Nestix notifies placement when a host object should be inserted or moved.
 
 ## after_mount
 
@@ -89,8 +89,6 @@ element.after_mount(|| {
     log::debug!("mounted");
 });
 ```
-
-The callback set is drained after it runs.
 
 ## Context
 

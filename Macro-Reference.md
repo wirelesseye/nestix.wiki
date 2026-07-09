@@ -35,12 +35,12 @@ Turns a named-field struct into component props and generates a builder.
 
 Container attributes:
 
-- `debug`: use the struct's `Debug` implementation for type-erased prop debug
-  formatting.
-- `default`: generate a `Default` implementation when every field is defaulted
-  or an `Option<T>`.
-- `bounds(...)`: bounds used by generated impls.
-- `group(name => [field_a, field_b, ...])`: generate a builder method that sets
+- `debug`: use the struct's `Debug` implementation when formatting props for
+  debugging.
+- `default`: allow the props type to default when every field is defaulted or
+  an `Option<T>`.
+- `bounds(...)`: bounds needed by generic props.
+- `group(name => [field_a, field_b, ...])`: add a prop setter that sets
   multiple normal fields to the same value.
 
 Field attributes:
@@ -50,11 +50,9 @@ Field attributes:
 - `start`: make the field positional.
 - `raw`: keep the field as its declared type instead of wrapping it in
   `PropValue<T>`.
-- `nested`: keep the field as its declared props type and generate a hidden
-  `field_builder` method on the generated builder for recursive `build_props!`
-  syntax.
-- `nested(args...)`: pass typed start arguments to the hidden nested
-  `field_builder` method.
+- `nested`: keep the field as its declared props type for recursive
+  `build_props!` syntax.
+- `nested(args...)`: declare typed positional arguments for the nested props.
 
 ## layout!
 
@@ -79,13 +77,14 @@ Special forms:
 
 - `$(expr)`: splice an element or iterable of elements.
 - `Component$(props)`: pass an existing props value without `build_props!`.
-- `yield Component`: create the item inside the generated computed closure.
+- `yield Component`: create the item inside the reactive part of a conditional
+  or list.
 - `binding @ Component`: write the component handle into a state.
 - `[captures] |args| { ... }`: child factory syntax.
 
 ## build_props!
 
-Builds a props struct using the generated builder.
+Builds a props struct using Nestix prop syntax.
 
 ```rust
 let props = build_props!(TextProps("Hello"));
@@ -148,12 +147,6 @@ Creates a reactive computed signal after applying `closure!` capture handling.
 let label = computed!([count] || format!("Count: {}", count.get()));
 ```
 
-Equivalent shape:
-
-```rust
-let label = computed(closure!([count] || format!("Count: {}", count.get())));
-```
-
 ## destructure!
 
 Creates multiple computed signals from one signal or `PropValue`.
@@ -164,9 +157,8 @@ destructure!(User { id, name } <- props.user);
 destructure!(Point(x, y) <- props.point);
 ```
 
-Each identifier bound by the pattern becomes a computed signal. The source on
-the right side of `<-` is cloned once and captured by each generated signal.
-Wildcards and struct rest patterns are ignored.
+Each identifier bound by the pattern becomes a computed signal. Wildcards and
+struct rest patterns are ignored.
 
 ## effect!
 

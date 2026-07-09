@@ -51,8 +51,7 @@ fn MaybeLabel(props: &MaybeLabelProps) -> Option<Element> {
 
 ## Generic Components
 
-Use `#[component(generics(...))]` when the generated component type needs
-generic parameters.
+Use `#[component(generics(...))]` when a component needs generic parameters.
 
 ```rust
 #[component(generics(T))]
@@ -62,21 +61,6 @@ fn Show<T: Clone + ToString + 'static>(props: &ShowProps<T>) -> Element {
 ```
 
 The built-in `For` and `ContextProvider` components use this pattern.
-
-## Manual Component Trait
-
-The `Component` trait is public, but manual implementations are usually only
-needed for advanced component factories.
-
-```rust
-pub trait Component: 'static {
-    type Props: Props;
-    fn on_mount(element: &Element);
-}
-```
-
-The runtime identifies components with `component_id::<C>()`, which stores the
-component type name, `TypeId`, and mount function.
 
 ## Host Components
 
@@ -104,9 +88,3 @@ pub fn Div(props: &DivProps, element: &Element) -> Element {
 ```
 
 Host components are the bridge between the Nestix tree and the platform.
-
-## Component Naming
-
-The macro-generated component type uses the same identifier as the function.
-Inside the generated `on_mount`, the original function is reintroduced locally
-and called to produce output.

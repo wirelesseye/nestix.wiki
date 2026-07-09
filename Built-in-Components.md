@@ -26,13 +26,6 @@ pub struct FragmentProps {
 }
 ```
 
-`Fragment` reconciles children whenever the layout changes:
-
-- removed children are unmounted;
-- existing children are reused;
-- moved children receive placement notifications;
-- new children are mounted under the fragment element.
-
 Renderer components commonly return a `Fragment` to render their children after
 creating a host object.
 
@@ -49,15 +42,8 @@ layout! {
 }
 ```
 
-Behavior:
-
-- existing children are reused by key;
-- removed children are unmounted;
-- reused child item signals are updated with the latest item value;
-- moved children receive placement notifications;
-- new children are mounted in list order.
-
-The child factory receives each item as `Readonly<Item>`.
+Keys should be stable for the lifetime of each logical item. The child factory
+receives each item as `Readonly<Item>`.
 
 ## ContextProvider
 

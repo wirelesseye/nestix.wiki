@@ -1,6 +1,6 @@
 # Signals
 
-The `nestix-signal` crate provides the reactive runtime used by Nestix. The main
+The `nestix-signal` crate provides the reactive APIs used by Nestix. The main
 `nestix` crate re-exports these APIs.
 
 ## State
@@ -81,8 +81,8 @@ effect!([count] || {
 });
 ```
 
-Each effect refreshes its dependency list every time it runs. If an effect reads
-different signals after a branch changes, only the latest reads remain tracked.
+If an effect reads different signals after a branch changes, future reruns
+follow the latest reads.
 
 Keep the returned handle when an effect should be stopped later:
 
@@ -135,26 +135,14 @@ value.
 let snapshot = untrack(|| count.get());
 ```
 
-Nestix uses this internally when mounting newly created list children so that
-mounting work does not accidentally become a dependency of the surrounding list
-effect.
-
 ## Shared
 
-`Shared<T>` is a small `Rc<T>` wrapper that compares and hashes by pointer
-identity. It is used for callbacks, host handles, dependency sets, and other
-values that need stable identity.
+`Shared<T>` is a shared pointer type that compares and hashes by pointer
+identity. It is used by callbacks, host handles, and other
+values that need to be cheaply cloned.
 
 ```rust
 let callback: Shared<dyn Fn()> = callback!(|| log::info!("clicked"));
-```
-
-`Shared<dyn Any>` can be downcast:
-
-```rust
-if let Ok(button) = handle.clone().downcast::<HtmlElement>() {
-    // use button
-}
 ```
 
 ## Debug Configuration
@@ -168,5 +156,5 @@ debug_signals(DebugConfig {
 });
 ```
 
-When `detect_cyclic` is enabled in debug builds, the runtime logs a warning if
-an effect tries to trigger itself while it is already running.
+When `detect_cyclic` is enabled in debug builds, Nestix logs a warning if an
+effect tries to trigger itself while it is already running.

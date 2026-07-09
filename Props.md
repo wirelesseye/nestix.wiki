@@ -1,7 +1,6 @@
 # Props
 
-The `#[props]` macro turns a named-field struct into a Nestix prop container and
-typed builder.
+The `#[props]` macro turns a named-field struct into a Nestix prop container.
 
 ```rust
 #[props(debug)]
@@ -13,8 +12,8 @@ pub struct ButtonProps {
 }
 ```
 
-Every normal field is transformed into `PropValue<T>`. Component code reads the
-current value with `.get()`.
+Every normal field is read as `PropValue<T>` inside the component. Component
+code reads the current value with `.get()`.
 
 ```rust
 if props.disabled.get() {
@@ -52,7 +51,6 @@ layout! {
 }
 ```
 
-The generated builder tracks required fields at the type level.
 
 ## Optional Fields
 
@@ -90,9 +88,8 @@ pub struct BadgeProps {
 }
 ```
 
-Use container-level `#[props(default)]` to generate a `Default` implementation
-for the props type. Every field must either have a default field attribute or be
-an `Option<T>`.
+Use container-level `#[props(default)]` when every field has a default or is an
+`Option<T>`.
 
 ```rust
 #[props(default)]
@@ -120,13 +117,12 @@ layout! {
 }
 ```
 
-Start fields are passed to the generated builder constructor before named
-properties.
+Start fields are passed before named properties.
 
 ## Debug Props
 
-`#[props(debug)]` makes the generated `Props::debug_fmt` implementation delegate
-to the struct's `Debug` implementation.
+`#[props(debug)]` uses the struct's `Debug` implementation when props are
+formatted for debugging.
 
 ```rust
 #[props(debug)]
@@ -137,11 +133,11 @@ pub struct PanelProps {
 }
 ```
 
-Without `debug`, type-erased props format as `Props(..)`.
+Without `debug`, props use a compact fallback debug format.
 
 ## Generic Bounds
 
-Use `#[props(bounds(...))]` to provide bounds for generated implementations.
+Use `#[props(bounds(...))]` to provide bounds needed by generic props.
 
 ```rust
 #[props(bounds(I: IntoIterator + 'static, K: 'static))]
@@ -181,16 +177,13 @@ layout! {
 ```
 
 Grouped fields must all have the same type. They cannot be `#[props(start)]`
-fields. The generated method follows the same typed builder rules as field
-setters, so a grouped setter can set fields that are unset or defaulted.
+fields.
 
 ## Nested Props
 
 Use `#[props(nested)]` to embed another props type without wrapping that field
-in `PropValue<T>`. The macro also generates a hidden `field_builder` method on
-the generated builder for recursive builder syntax. Use
-`#[props(nested(args...))]` when the nested props type has positional start
-fields.
+in `PropValue<T>`. Use `#[props(nested(args...))]` when the nested props type
+has positional start fields.
 
 ```rust
 #[props]
@@ -227,8 +220,7 @@ cannot also be nested fields.
 
 ## build_props!
 
-`build_props!` drives the generated builder. This is what `layout!` uses for
-component prop syntax.
+`build_props!` creates props with the same syntax used by `layout!`.
 
 ```rust
 let props = build_props!(ButtonProps(
@@ -246,9 +238,8 @@ let props = build_props!(TextProps("Hello"));
 Named values are converted with `prop_value!`, so plain values, signals, and
 existing `PropValue<T>` values are accepted.
 
-For `#[props(nested)]` fields, replace `=` with parentheses to recursively
-build the nested props. Positional values inside the parentheses are passed to
-the generated nested builder helper:
+For `#[props(nested)]` fields, replace `=` with parentheses to build the nested
+props:
 
 ```rust
 let props = build_props!(ButtonProps(
