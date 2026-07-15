@@ -139,7 +139,9 @@ from the latest reactive values.
 
 ## Binding Host Handles
 
-An element can bind its host handle into a state using `name @ Component`.
+The `name @ Component` syntax binds `name` to the `last_handle()` of
+`Component`. The state is set immediately and updated whenever the last host
+handle in the component's subtree changes.
 
 ```rust
 let input_handle = create_state(None);
@@ -149,7 +151,9 @@ layout! {
 }
 ```
 
-This is useful when renderer components expose host handles.
+This is useful when renderer components expose host handles. It also works for
+transparent components that do not provide a handle themselves, because the
+binding follows the last host handle in their subtree.
 
 ## Child Closures
 
