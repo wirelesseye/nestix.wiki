@@ -34,6 +34,18 @@ element.on_unmount(|| {
 });
 ```
 
+`unmount_root()` unmounts the root previously passed to `mount_root`:
+
+```rust
+use nestix::unmount_root;
+
+unmount_root()?;
+```
+
+It returns an error if no root is currently mounted. Calling
+`Element::unmount()` directly on the mounted root clears the tracked root as
+well, so a later call to `unmount_root()` returns an error.
+
 Renderer components use this hook to remove host objects and event listeners.
 
 ## Host Handles

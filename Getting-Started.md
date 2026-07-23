@@ -47,14 +47,19 @@ Nestix can mount a component tree, but it does not know how to render platform
 objects by itself.
 
 ```rust
-use nestix::{layout, mount_root};
+use nestix::{layout, mount_root, unmount_root};
 
 mount_root(&layout! { App });
+
+// Later, when the application should shut down:
+unmount_root()?;
 ```
 
 For a real application, the mounted tree must contain renderer components that
 create host objects, provide handles, listen for placement changes, and clean up
-on unmount. See [[Renderer Integration]].
+on unmount. `unmount_root()` returns an error if no root is currently mounted.
+Unmounting the root directly with `Element::unmount()` also clears the mounted
+root. See [[Renderer Integration]].
 
 ## Use State
 
