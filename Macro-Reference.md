@@ -175,13 +175,13 @@ returns an effect handle; call `cancel()` on the handle to stop future reruns.
 
 ## scoped_effect!
 
-Registers an effect that is canceled automatically when an element unmounts.
+Registers an effect that is canceled automatically when the current component
+element unmounts.
 
 ```rust
-scoped_effect!(element, [props.value] || {
+scoped_effect!([props.value] || {
     log::debug!("{:?}", value.get());
 });
 ```
 
-The first argument is the element scope. The remaining input uses the same
-capture-handled closure syntax as `effect!`.
+The input uses the same capture-handled closure syntax as `effect!`.

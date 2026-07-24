@@ -94,6 +94,35 @@ layout! {
 }
 ```
 
+For a condition that applies to a single element, use the layout-only `$if`
+directive:
+
+```rust
+layout! {
+    Div {
+        Dashboard(
+            .user = user.clone(),
+            $if = logged_in.get(),
+        )
+    }
+}
+```
+
+This is equivalent to:
+
+```rust
+layout! {
+    Div {
+        if logged_in.get() {
+            Dashboard(.user = user.clone())
+        }
+    }
+}
+```
+
+`$if` is part of `layout!` syntax rather than a component prop, so it is not
+available in `build_props!`.
+
 ## Keyed Lists
 
 Use `for item in data` to render a signal-backed list. If no key is supplied,

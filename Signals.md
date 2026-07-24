@@ -96,20 +96,22 @@ handle.cancel();
 
 Dropping the handle does not cancel the effect.
 
-Use `scoped_effect` when an effect should automatically stop after an element
-unmounts:
+Use `scoped_effect` inside a component when an effect should automatically stop
+after the component's element unmounts:
 
 ```rust
-scoped_effect(element, closure!([count] || {
+scoped_effect(closure!([count] || {
     log::debug!("count is {}", count.get());
 }));
 ```
 
-The macro form accepts the element first, followed by the same closure syntax as
-`effect!`:
+When an element is already available outside a component function, call
+`element.scoped_effect(...)` instead.
+
+The macro form accepts the same closure syntax as `effect!`:
 
 ```rust
-scoped_effect!(element, [count] || {
+scoped_effect!([count] || {
     log::debug!("count is {}", count.get());
 });
 ```
