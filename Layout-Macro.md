@@ -129,6 +129,12 @@ Arm bodies must use braces and may contain zero, one, or many layout items. A
 comma after an arm is optional. Like `if`, a match is reactive when its
 scrutinee or guards read signals.
 
+Non-`yield` elements in arms without pattern bindings are created once and
+reused when the arm is selected again. Use `yield` to recreate an element on
+each reactive evaluation. Arms with bindings such as `Some(item)` are created
+inside the selected arm so the bound values remain in scope and props do not
+reuse stale values.
+
 For a condition that applies to a single element, use the layout-only `$if`
 directive:
 
