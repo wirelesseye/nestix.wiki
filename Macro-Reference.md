@@ -76,6 +76,9 @@ layout! {
 Special forms:
 
 - `$(expr)`: splice an element or iterable of elements.
+- `Component`: create a component whose props type is `()`.
+- `Component(...)`: build the component's props; use `Component()` when its
+  props type is not `()` but no prop values need to be supplied.
 - `Component$(props)`: pass an existing props value without `build_props!`.
 - `yield Component`: create the item inside the reactive part of a conditional
   or list.

@@ -6,15 +6,26 @@ lists.
 
 ## Element Syntax
 
-Create an element by naming a component type.
+Create an element by naming a component type. The bare form is only for a
+component whose props type is `()`:
 
 ```rust
 layout! {
-    App
+    Foo
 }
 ```
 
-Add props with parentheses:
+Use parentheses when the component has a props struct, even when no prop values
+need to be supplied. In other words, `Foo` passes `()` as the props value,
+whereas `Foo()` builds `Foo`'s props:
+
+```rust
+layout! {
+    Foo()
+}
+```
+
+Add prop values inside the parentheses:
 
 ```rust
 layout! {
