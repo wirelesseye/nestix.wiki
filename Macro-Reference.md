@@ -66,6 +66,12 @@ layout! {
         if visible.get() {
             Panel
         }
+        match status.get() {
+            Status::Ready(item) => {
+                Row(.item = item)
+            },
+            _ => {},
+        }
         for item in items.clone() where key = |item| item.id {
             Row(.item = item)
         }
@@ -80,6 +86,8 @@ Special forms:
 - `Component(...)`: build the component's props; use `Component()` when its
   props type is not `()` but no prop values need to be supplied.
 - `Component$(props)`: pass an existing props value without `build_props!`.
+- `match expr { pat [if guard] => { ... } }`: select reactive DSL branches
+  using Rust patterns and guards.
 - `yield Component`: create the item inside the reactive part of a conditional
   or list.
 - `binding @ Component`: write the component handle into a state.

@@ -105,6 +105,30 @@ layout! {
 }
 ```
 
+## Matches
+
+Use Rust patterns and optional guards in `match` arms. Each arm body contains
+layout items rather than a regular Rust expression:
+
+```rust
+layout! {
+    match status.get() {
+        Status::Ready(item) if item.is_visible() => {
+            Header
+            Content(.item = item)
+        },
+        Status::Loading => {
+            Spinner
+        },
+        Status::Ready(_) | Status::Hidden => {}
+    }
+}
+```
+
+Arm bodies must use braces and may contain zero, one, or many layout items. A
+comma after an arm is optional. Like `if`, a match is reactive when its
+scrutinee or guards read signals.
+
 For a condition that applies to a single element, use the layout-only `$if`
 directive:
 
