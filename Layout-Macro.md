@@ -123,6 +123,49 @@ layout! {
 `$if` is part of `layout!` syntax rather than a component prop, so it is not
 available in `build_props!`.
 
+## Wrappers
+
+Use the layout-only `$wrapper` directive to wrap one element in another
+component:
+
+```rust
+layout! {
+    FlexView($wrapper = ThemeProvider(theme)) {
+        Content
+    }
+}
+```
+
+This is equivalent to:
+
+```rust
+layout! {
+    ThemeProvider(theme) {
+        FlexView {
+            Content
+        }
+    }
+}
+```
+
+For multiple wrappers, use a bracketed list. The first wrapper is outermost:
+
+```rust
+layout! {
+    FlexView(
+        $wrapper = [
+            ThemeProvider(theme),
+            StyleProvider(styles),
+        ],
+    ) {
+        Content
+    }
+}
+```
+
+This produces `ThemeProvider { StyleProvider { FlexView { Content } } }`.
+Like `$if`, `$wrapper` is available only in `layout!`, not `build_props!`.
+
 ## Keyed Lists
 
 Use `for item in data` to render a signal-backed list. If no key is supplied,
