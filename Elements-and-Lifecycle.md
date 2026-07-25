@@ -115,6 +115,10 @@ layout! {
 }
 ```
 
+Inside a component function, `use_context::<T>()` reads the nearest provided
+value from the current element. Code that already has an element reference can
+use `element.context::<T>()` directly.
+
 ## Tree Navigation Used by Renderers
 
 The following methods support placement:

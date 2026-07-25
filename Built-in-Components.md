@@ -63,8 +63,8 @@ Descendants can read the nearest provided value by type:
 
 ```rust
 #[component]
-fn ThemedLabel(_props: &LabelProps, element: &Element) -> Element {
-    let theme = element.context::<Theme>();
+fn ThemedLabel(_props: &LabelProps) -> Element {
+    let theme = use_context::<Theme>();
     layout! { Text(theme.unwrap().label.clone()) }
 }
 ```
