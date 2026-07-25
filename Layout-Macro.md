@@ -105,6 +105,35 @@ layout! {
 }
 ```
 
+For a condition that applies to a single element, use the layout-only `$if`
+directive:
+
+```rust
+layout! {
+    Div {
+        Dashboard(
+            .user = user.clone(),
+            $if = logged_in.get(),
+        )
+    }
+}
+```
+
+This is equivalent to:
+
+```rust
+layout! {
+    Div {
+        if logged_in.get() {
+            Dashboard(.user = user.clone())
+        }
+    }
+}
+```
+
+`$if` is part of `layout!` syntax rather than a component prop, so it is not
+available in `build_props!`.
+
 ## Matches
 
 Use Rust patterns and optional guards in `match` arms. Each arm body contains
@@ -134,35 +163,6 @@ reused when the arm is selected again. Use `yield` to recreate an element on
 each reactive evaluation. Arms with bindings such as `Some(item)` are created
 inside the selected arm so the bound values remain in scope and props do not
 reuse stale values.
-
-For a condition that applies to a single element, use the layout-only `$if`
-directive:
-
-```rust
-layout! {
-    Div {
-        Dashboard(
-            .user = user.clone(),
-            $if = logged_in.get(),
-        )
-    }
-}
-```
-
-This is equivalent to:
-
-```rust
-layout! {
-    Div {
-        if logged_in.get() {
-            Dashboard(.user = user.clone())
-        }
-    }
-}
-```
-
-`$if` is part of `layout!` syntax rather than a component prop, so it is not
-available in `build_props!`.
 
 ## Wrappers
 
