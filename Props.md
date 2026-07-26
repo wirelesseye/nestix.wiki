@@ -176,6 +176,29 @@ pub struct OptionalSlotProps {
 
 `Element` means exactly one child. `Option<Element>` means zero or one child.
 
+A component whose `children` prop is `Layout` can receive one or more
+`PropValue<Element>` values through expression splices. Read each value inside
+the child layout and prefix the splice with `yield`:
+
+```rust
+layout! {
+    ContextProvider<AppContext>(context) [content, menu] {
+        yield $(content.get())
+        yield $(menu.get())
+    }
+}
+```
+
+Here, `content` and `menu` are `PropValue<Element>`. The capture list makes them
+available to the child layout, while `yield` creates each splice inside that
+layout's reactive computation. When either prop changes, its current element is
+therefore passed to `ContextProvider` as part of the new child `Layout`.
+
+Do not omit `yield` in this situation. A plain `$(content.get())` is created
+outside the reactive computation, so later changes to the `PropValue` do not
+replace the child. See [Yielded Items](Layout-Macro#yielded-items) for the
+general `layout!` rule.
+
 Some components receive a children factory instead of a stored child value. Use
 a callback type for that shape:
 
