@@ -66,6 +66,32 @@ pub struct LinkProps {
 
 Callers may omit `.target`.
 
+## Value Conversion
+
+In `layout!`, a value passed to a prop does not have to be exactly the prop's
+declared type. Any value that implements `Into<T>` can be passed to a prop of
+type `T`; the macro converts it automatically.
+
+For example, `String` implements `Into<Option<String>>`, so an optional string
+prop does not need to be wrapped in `Some`:
+
+```rust
+#[props]
+pub struct LinkProps {
+    href: String,
+    target: Option<String>,
+}
+
+layout! {
+    Link(
+        .href = "/docs".to_string(),
+        .target = "_blank".to_string(),
+    )
+}
+```
+
+The same conversion applies to the output of a signal passed as a reactive prop.
+
 ## Default Fields
 
 Use `#[props(default)]` to default through `Default::default()`.
