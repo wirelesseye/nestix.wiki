@@ -2,7 +2,6 @@
 
 - [[Home]]
 - [[Getting Started]]
-- [[Formatting]]
 - [[Core Concepts]]
 - [[Signals]]
 - [[Components]]
@@ -10,6 +9,7 @@
 - [[Layout Macro]]
 - [[Built-in Components]]
 - [[Elements and Lifecycle]]
+- [[Formatting]]
 - [[Renderer Integration]]
 - [[Macro Reference]]
 - [[Troubleshooting]]
