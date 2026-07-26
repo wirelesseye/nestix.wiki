@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Getting Started]]
+- [[Formatting]]
 - [[Core Concepts]]
 - [[Signals]]
 - [[Components]]

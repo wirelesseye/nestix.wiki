@@ -21,6 +21,7 @@ This wiki documents the Rust crates under `nestix/`:
 ## Start Here
 
 - [[Getting Started]]
+- [[Formatting]]
 - [[Core Concepts]]
 - [[Signals]]
 - [[Components]]

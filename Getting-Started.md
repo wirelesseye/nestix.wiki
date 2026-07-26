@@ -21,6 +21,18 @@ While Nestix is developed in this repository, run the following command in your 
 cargo add nestix --git https://github.com/wirelesseye/nestix.git
 ```
 
+## Install the Formatter
+
+[`nestix-fmt`](https://github.com/wirelesseye/nestix-fmt) is the recommended
+formatter for Nestix projects. It formats both ordinary Rust code and the DSL
+inside `layout!` macros.
+
+```console
+cargo install --git https://github.com/wirelesseye/nestix-fmt.git
+nestix-fmt --all
+```
+
+See [[Formatting]] for usage and CI guidance.
 
 ## Create a Component
 
