@@ -257,10 +257,10 @@ The `name @ Component` syntax binds `name` to the `last_handle()` of
 handle in the component's subtree changes.
 
 ```rust
-let input_handle = create_state(None);
+let (input_handle, set_input_handle) = create_state(None);
 
 layout! {
-    input_handle @ Input(.value = "Hello".to_string())
+    set_input_handle @ Input(.value = "Hello".to_string())
 }
 ```
 

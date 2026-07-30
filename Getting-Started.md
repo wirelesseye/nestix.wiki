@@ -83,11 +83,11 @@ use nestix::{Element, callback, component, computed, create_state, layout};
 
 #[component]
 fn Counter() -> Element {
-    let count = create_state(0);
+    let (count, set_count) = create_state(0);
 
     layout! {
         Button(
-            .on_click = callback!([count] || count.set(count.get() + 1)),
+            .on_click = callback!([set_count] || set_count.update(|count| count + 1)),
         ) {
             Text(computed!([count] || format!("Count: {}", count.get())))
         }

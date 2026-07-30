@@ -40,15 +40,15 @@ use nestix::{Element, callback, component, computed, create_state, layout};
 
 #[component]
 fn Counter() -> Element {
-    let count = create_state(0);
+    let (count, set_count) = create_state(0);
 
     layout! {
         Div(.class = "counter".to_string()) {
             Text(computed!([count] || format!("Count: {}", count.get())))
 
             Button(
-                .on_click = callback!([count] || {
-                    count.mutate(|value| *value += 1);
+                .on_click = callback!([set_count] || {
+                    set_count.update(|value| value + 1);
                 }),
             ) {
                 Text("Click")

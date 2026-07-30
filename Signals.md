@@ -8,24 +8,25 @@ The `nestix-signal` crate provides the reactive APIs used by Nestix. The main
 Create mutable reactive state with `create_state`.
 
 ```rust
-let count = create_state(0);
+let (count, set_count) = create_state(0);
 
-count.set(1);
-count.update(|value| value + 1);
-count.mutate(|value| *value += 1);
+set_count.set(1);
+set_count.update(|value| value + 1);
+set_count.mutate(|value| *value += 1);
 ```
 
-Common methods:
+Getter methods (`State<T>`):
 
 - `borrow()`: borrow the current value and track the read.
-- `get()`: clone the current value and track the read.
-- `set(value)`: replace the value and notify dependents only if it changed.
+- `get()`: clone the current value and track the read. Requires `T: Clone`.
+- `into_readonly()`: expose the state as `Readonly<T>`.
+
+Setter methods (`StateSetter<T>`):
+
+- `set(value)`: replace the value and notify dependents only if it changed. Requires `T: PartialEq`.
 - `set_unchecked(value)`: replace and always notify.
 - `update(|prev| next)`: compute a replacement from the previous value.
 - `mutate(|value| ...)`: mutate in place and notify.
-- `into_readonly()`: expose the state as `Readonly<T>`.
-
-`set` requires `T: PartialEq`. `get` requires `T: Clone`.
 
 ## Batching
 
@@ -34,8 +35,8 @@ outermost batch finishes.
 
 ```rust
 batch(|| {
-    count.set(1);
-    count.set(2);
+    set_count.set(1);
+    set_count.set(2);
 });
 ```
 
@@ -47,7 +48,7 @@ inside the batch returns the current value.
 Computed values are lazy, cached derivations of other signals.
 
 ```rust
-let count = create_state(0);
+let (count, set_count) = create_state(0);
 let label = computed!([count] || format!("Count: {}", count.get()));
 
 assert_eq!(label.get(), "Count: 0");
@@ -74,7 +75,7 @@ let doubled = computed!([count] || count.get() * 2);
 Effects run immediately and rerun whenever a signal they read changes.
 
 ```rust
-let count = create_state(0);
+let (count, set_count) = create_state(0);
 
 effect!([count] || {
     log::debug!("count is {}", count.get());
@@ -121,7 +122,7 @@ scoped_effect!([count] || {
 `Readonly<T>` wraps any signal and exposes only `get`.
 
 ```rust
-let editable = create_state(String::new());
+let (editable, set_editable) = create_state(String::new());
 let readonly = editable.clone().into_readonly();
 ```
 
