@@ -21,7 +21,6 @@ This wiki documents the Rust crates under `nestix/`:
 ## Start Here
 
 - [[Getting Started]]
-- [[Formatting]]
 - [[Core Concepts]]
 - [[Signals]]
 - [[Components]]
@@ -29,6 +28,7 @@ This wiki documents the Rust crates under `nestix/`:
 - [[Layout Macro]]
 - [[Built-in Components]]
 - [[Elements and Lifecycle]]
+- [[Formatting]]
 - [[Renderer Integration]]
 - [[Macro Reference]]
 - [[Troubleshooting]]
