@@ -29,6 +29,56 @@ pub struct FragmentProps {
 Renderer components commonly return a `Fragment` to render their children after
 creating a host object.
 
+## DetachedTree
+
+`DetachedTree` mounts and owns a logical subtree without exposing that subtree's
+host handles to the surrounding renderer tree. It is useful for content rendered
+out of band, such as a managed document hosted inside a web view.
+
+```rust
+use nestix::ComponentOutput;
+
+#[component]
+fn RemoteSurface(_props: &RemoteSurfaceProps, element: &Element) -> Element {
+    let logical_tree = layout! {
+        DetachedTree {
+            RemoteDocumentRoot {
+                RemoteContent
+            }
+        }
+    };
+    logical_tree.mount(Some(element));
+
+    // This remains the component's sole visual output, so its placement is
+    // resolved from RemoteSurface's position in the surrounding list.
+    layout! { WebView }
+}
+```
+
+Descendants are mounted, updated, and unmounted normally. Within the detached
+tree, descendants can still resolve parent and predecessor handles created by
+other descendants. At the boundary:
+
+- `last_handle()` on the `DetachedTree` element returns `None`;
+- descendants cannot resolve parent or predecessor handles outside the tree;
+- surrounding elements skip handles produced inside the tree when resolving
+  placement.
+
+Context inheritance is unchanged. A detached tree continues to inherit context
+values from its logical parent and can provide additional contexts to its
+descendants.
+
+Props:
+
+```rust
+#[props(debug)]
+#[derive(Debug)]
+pub struct DetachedTreeProps {
+    #[props(default)]
+    pub children: Layout,
+}
+```
+
 ## For
 
 `For` renders a keyed list. Most users create it through the `layout!` `for`
