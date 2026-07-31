@@ -57,6 +57,35 @@ layout! {
 If a component has children, `layout!` sets a `.children` prop automatically.
 The component's props type must include a compatible `children` field.
 
+## Element Attributes
+
+Rust outer attributes can be placed directly on elements. This is especially
+useful for including platform-specific components with `#[cfg(...)]`:
+
+```rust
+layout! {
+    FlexView {
+        #[cfg(target_os = "macos")]
+        AppKitToolbar(
+            .identifier = "dev.nestix.example.sidebar",
+            .style = AppKitToolbarStyle::Unified,
+        )
+    }
+}
+```
+
+Apply the same `cfg` attribute to any platform-specific imports:
+
+```rust
+#[cfg(target_os = "macos")]
+use nestix_native::appkit::{AppKitToolbar, AppKitToolbarStyle};
+```
+
+Unlike `if cfg!(...)`, `#[cfg(...)]` removes the element at compile time. Types,
+props, and expressions inside a disabled element therefore do not need to exist
+on the current target. If a disabled element is the layout's only item, the
+layout is empty.
+
 ## Expression Splices
 
 Use `$(expr)` to splice an existing element or iterable of elements into a
