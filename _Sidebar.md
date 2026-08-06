@@ -6,6 +6,7 @@
 - [[Signals]]
 - [[Components]]
 - [[Props]]
+- [[Inspection]]
 - [[Layout Macro]]
 - [[Built-in Components]]
 - [[Elements and Lifecycle]]

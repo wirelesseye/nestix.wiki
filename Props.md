@@ -161,6 +161,33 @@ pub struct PanelProps {
 
 Without `debug`, props use a compact fallback debug format.
 
+## Inspector Values
+
+With the `nestix/inspector` feature enabled, every `#[props]` type exposes
+structured field metadata through `InspectableProps`. Ordinary fields must
+implement `InspectableValue`; application types can derive it:
+
+```rust
+#[derive(Debug, nestix::InspectableValue)]
+enum Placement {
+    Leading,
+    Center,
+}
+
+#[props]
+struct PanelProps {
+    placement: Placement,
+}
+```
+
+Inspection is opt-out. Use `#[props(inspect(skip))]` for opaque handles, or
+`#[props(inspect(with = formatter))]` for a field-specific formatter.
+`#[props(inspect)]` is accepted but redundant.
+
+The derive macro can be used unconditionally. It emits no implementation when
+the inspector feature is disabled. See [Inspection](Inspection) for feature
+configuration, supported standard values, and the structured metadata API.
+
 ## Children
 
 `children` is a conventional special prop name used by `layout!`. When callers

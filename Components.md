@@ -81,6 +81,21 @@ fn Show<T: Clone + ToString + 'static>(props: &ShowProps<T>) -> Element {
 
 The built-in `For` and `ContextProvider` components use this pattern.
 
+## Internal Components
+
+Use `#[component(internal)]` for framework implementation components that a
+component inspector should hide by default:
+
+```rust
+#[component(internal)]
+fn InternalWrapper(props: &WrapperProps) -> Element {
+    layout! { Fragment(.children = props.children.clone()) }
+}
+```
+
+This affects inspector presentation only; mounting and rendering behavior are
+unchanged. See [[Inspection]] for component identity and tree traversal APIs.
+
 ## Host Components
 
 Renderer components often return child layouts and use lifecycle hooks:

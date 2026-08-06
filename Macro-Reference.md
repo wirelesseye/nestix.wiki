@@ -29,6 +29,9 @@ fn Show<T: Clone + 'static>(props: &ShowProps<T>) -> Element {
 }
 ```
 
+Use `#[component(internal)]` for an implementation component that inspectors
+should hide by default. 
+
 ## #[props]
 
 Turns a named-field struct into component props and generates a builder.
@@ -53,6 +56,31 @@ Field attributes:
 - `nested`: keep the field as its declared props type for recursive
   `build_props!` syntax.
 - `nested(args...)`: declare typed positional arguments for the nested props.
+- `inspect`: explicitly use `InspectableValue`; accepted for compatibility but
+  redundant because inspection is opt-out.
+- `inspect(skip)`: expose the field as an opaque value without requiring
+  `InspectableValue`.
+- `inspect(with = path)`: format the field with a function that accepts `&T`
+  and returns `InspectValue`.
+
+When `nestix/inspector` is enabled, `#[props]` also implements
+`InspectableProps`. Normal fields use `InspectableValue`, raw fields remain
+opaque, and nested props are inspected recursively. See [Inspection](Inspection).
+
+## #[derive(InspectableValue)]
+
+Implements `InspectableValue` using the type's `Debug` representation.
+
+```rust
+#[derive(Debug, nestix::InspectableValue)]
+enum Placement {
+    Leading,
+    Center,
+}
+```
+
+The derive macro is always available. Without `nestix/inspector`, it emits no
+implementation, so `cfg_attr` is not required.
 
 ## layout!
 

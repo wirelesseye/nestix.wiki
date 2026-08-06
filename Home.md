@@ -15,8 +15,8 @@ This wiki documents the Rust crates under `nestix/`:
   built-in components, and re-exports.
 - `nestix-signal`: reactive state, computed values, effects, readonly signals,
   and shared pointer utilities.
-- `nestix-macros`: component, props, layout, callback, closure, computed, and
-  effect macros.
+- `nestix-macros`: component, props, inspection derive, layout, callback,
+  closure, computed, and effect macros.
 
 ## Start Here
 
@@ -25,6 +25,7 @@ This wiki documents the Rust crates under `nestix/`:
 - [[Signals]]
 - [[Components]]
 - [[Props]]
+- [[Inspection]]
 - [[Layout Macro]]
 - [[Built-in Components]]
 - [[Elements and Lifecycle]]

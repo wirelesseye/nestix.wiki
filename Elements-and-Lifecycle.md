@@ -129,4 +129,15 @@ The following methods support placement:
 - `last_handle()`: last host handle in this element's subtree;
 - `index()`: index in the nearest list.
 
+For component inspection and diagnostics, elements also expose:
+
+- `id()`: a stable process-local `ElementId`;
+- `component_id()`: the element's component type identity and name;
+- `is_internal()`: whether an inspector should hide the element by default;
+- `props()`: the element's type-erased props;
+- `parent()` and `children()`: mounted component-tree snapshots;
+- `observe_tree(...)`: structural-change observation with excluded subtrees.
+
+See [[Inspection]] for the observation lifecycle and structured props metadata.
+
 Most application code does not need these methods.
